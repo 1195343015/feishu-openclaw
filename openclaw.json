@@ -1,0 +1,80 @@
+{
+  "gateway": {
+    "port": 18789,
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "${OPENCLAW_GATEWAY_TOKEN}"
+    }
+  },
+
+  "env": {
+    "OPENAI_API_KEY": "${OPENAI_API_KEY}",
+    "OPENAI_BASE_URL": "${OPENAI_BASE_URL}",
+    "OPENAI_MODEL": "${OPENAI_MODEL}",
+    "LARK_APP_ID": "${LARK_APP_ID}",
+    "LARK_APP_SECRET": "${LARK_APP_SECRET}"
+  },
+
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "custom/qwen3.6-flash-2026-04-16"
+      },
+      "models": {
+        "custom/qwen3.6-flash-2026-04-16": { "alias": "Qwen" }
+      },
+      "skills": ["feishu-doc", "feishu-drive", "feishu-perm"],
+      "maxConcurrent": 3
+    },
+    "list": [
+      {
+        "id": "main",
+        "default": true
+      }
+    ]
+  },
+
+  "models": {
+    "providers": {
+      "custom": {
+        "baseUrl": "${OPENAI_BASE_URL}",
+        "api": "openai-completions",
+        "apiKey": "${OPENAI_API_KEY}",
+        "models": [
+          {
+            "id": "qwen3.6-flash-2026-04-16",
+            "name": "Qwen 3.6 Flash",
+            "input": ["text"],
+            "contextWindow": 131072,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  },
+
+  "channels": {
+    "feishu": {
+      "appId": "${LARK_APP_ID}",
+      "appSecret": "${LARK_APP_SECRET}",
+      "streaming": true,
+      "blockStreaming": true,
+      "dmPolicy": "open",
+      "groupPolicy": "open",
+      "groups": {
+        "*": { "requireMention": true }
+      },
+      "tools": {
+        "drive": true
+      }
+    }
+  },
+
+  "plugins": {
+    "enabled": true,
+    "load": {
+      "paths": ["./"]
+    }
+  }
+}

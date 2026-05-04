@@ -1,0 +1,25 @@
+{
+  "id": "agent-pilot",
+  "name": "Agent-Pilot",
+  "description": "AI Agent-driven office collaboration assistant: from IM conversation to presentation in one click",
+  "entry": "./dist/index.js",
+  "contracts": {
+    "tools": [
+      "plan_task",
+      "create_doc",
+      "generate_slides",
+      "share_resource",
+      "archive_project",
+      "execute_workflow"
+    ]
+  },
+  "compat": {
+    "pluginApi": ">=2026.3.24-beta.2",
+    "minGatewayVersion": ">=2026.3.24-beta.2"
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {}
+  }
+}
